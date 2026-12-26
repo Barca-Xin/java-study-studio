@@ -1,0 +1,9 @@
+{
+  "name": "java-study-studio",
+  "productName": "Java 研习室",
+  "version": "3.0.0",
+  "main": "main.cjs",
+  "description": "Java 研习室 · 从第一行程序到独立项目，配备可选 AI 助教",
+  "license": "MIT",
+  "author": "Barca-Xin"
+}

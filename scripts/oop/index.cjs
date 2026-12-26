@@ -1,0 +1,5 @@
+const fs=require('node:fs')
+const names=fs.readdirSync('src/oop').filter(s=>/^\d+\.\d+\.js$/.test(s)).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}))
+const rows=names.map((_,i)=>'row'+i)
+fs.writeFileSync('src/oop/index.js',names.map((name,i)=>'import '+rows[i]+" from './"+name+"'").join('\n')+'\nexport const course=['+rows.join(',')+']\nexport const units=course.map(q=>q.guide)\nexport {chapters,books,overviews,catalog} from "./map.js"\n')
+console.log('OOP lessons',names.length)

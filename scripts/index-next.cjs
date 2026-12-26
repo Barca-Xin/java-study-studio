@@ -1,0 +1,5 @@
+const fs=require('node:fs')
+const names=fs.readdirSync('src/next').filter(k=>/^\d+\.\d+\.js$/.test(k)).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}))
+const imports=names.map((s,i)=>'import lesson'+i+" from './"+s+"'")
+fs.writeFileSync('src/next/index.js',imports.join('\n')+'\nexport const extension=['+names.map((_,i)=>'lesson'+i).join(',')+']\n')
+console.log(names.length+' extension lessons indexed')

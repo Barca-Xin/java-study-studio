@@ -1,0 +1,61 @@
+{
+  "name": "java-study-studio",
+  "version": "3.0.0",
+  "description": "Java 研习室 · 中文 Java 互动课程、编程判题和执行回放",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Barca-Xin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Barca-Xin/java-study-studio.git"
+  },
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "prepare:app": "node scripts/bootstrap.cjs",
+    "build": "node scripts/bootstrap.cjs && npm run build:app && npm run docs",
+    "dev": "npm run build && npm start",
+    "start": "node scripts/start.cjs",
+    "test": "node scripts/test.mjs",
+    "check": "node scripts/test.mjs",
+    "test:java": "node scripts/test-java.mjs",
+    "test:ui": "node tests/oop/navigation.cjs && node tests/oop/visual.cjs && node tests/oop/handbook.cjs && node tests/editor.cjs",
+    "package": "npm run build && pwsh -NoProfile -File scripts/package.ps1",
+    "build:app": "node scripts/build.cjs --full",
+    "docs": "node scripts/materials.mjs",
+    "test:all": "npm test && node scripts/test-java.mjs --all && npm run test:ui",
+    "test:editor": "node tests/oop/grading.cjs",
+    "test:ai": "node tests/oop/ai.cjs",
+    "test:guide": "node tests/oop/guide.cjs",
+    "catalog": "node scripts/catalog.mjs",
+    "test:projects": "node tests/workshops.mjs",
+    "test:docs": "node tests/documentation.mjs"
+  },
+  "devDependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-java": "^6.0.3",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/lint": "^6.9.8",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@electron/asar": "^4.0.1",
+    "@lezer/highlight": "^1.2.5",
+    "@resvg/resvg-js": "^2.6.2",
+    "codemirror": "^6.0.2",
+    "esbuild": "^0.25.12",
+    "lucide": "^0.468.0",
+    "playwright-core": "^1.59.1",
+    "png-to-ico": "^3.0.1",
+    "prettier": "^3.5.3",
+    "prettier-plugin-java": "2.6.7",
+    "pngjs": "7.0.0"
+  },
+  "overrides": {
+    "lodash": "4.18.1",
+    "lodash-es": "4.18.1"
+  }
+}

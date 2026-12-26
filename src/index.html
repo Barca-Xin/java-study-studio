@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; connect-src 'none'; frame-src 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Java 研习室</title>
+<link rel="stylesheet" href="main.css">
+</head>
+<body data-screen="home">
+<header class="top">
+    <button class="brand" data-do="home" aria-label="返回课程主页"><img src="studio.svg" alt=""><strong>Java 研习室</strong></button>
+  <nav class="home-nav">
+    <button class="nav-link current" data-do="home">课程首页</button>
+    <button class="nav-link" data-hub="due">复习与挑战</button>
+    <button class="nav-link" data-do="notebook">我的笔记</button>
+    <button class="nav-link" data-do="record">学习进度</button>
+    <button class="nav-link track-nav" data-do="tracks">切换课程</button>
+  </nav>
+  <span class="divider"></span>
+  <button class="catalog-trigger plain" data-do="catalog"><i data-ic="list"></i>课程目录<i data-ic="down"></i></button>
+  <div id="crumb"></div>
+  <div class="grow"></div>
+  <button data-do="notebook" class="plain memo"><i data-ic="pencil"></i>记笔记</button><button class="plain start" id="first" data-do="first">从第 1 节开始<i data-ic="arrow"></i></button>
+  <button class="plain square" title="搜索知识点  Ctrl + K" aria-label="搜索课程" data-do="courseSearch"><i data-ic="search"></i></button>
+  <button id="mentorToggle" type="button" class="mentor-button" data-ai="toggle" aria-controls="mentor" aria-expanded="false" title="AI 助教 · 选中内容后按 Alt + I 提问"><i data-ic="spark"></i>AI 助教</button>
+  <button id="environment" class="environment" data-do="jdk"><span class="dot"></span><span>正在启动</span></button>
+  <span class="divider"></span>
+  <button class="square plain" title="使用指南与快捷键" aria-label="使用指南与快捷键" data-do="help"><i data-ic="help"></i></button>
+  <button class="square plain" title="编辑器设置" aria-label="编辑器设置" data-do="settings"><i data-ic="settings"></i></button>
+</header>
+<main id="home" class="scroll"></main>
+<div id="roomBar"></div>
+<main id="reader"></main>
+<main class="workspace">
+  <aside class="lesson sheet">
+    <nav id="modes" class="tabs">
+      <button data-mode="learn">课堂讲解</button>
+      <button data-mode="work">动手练习</button>
+      <button data-mode="quiz">课后自测</button>
+    </nav>
+    <div id="lesson" class="scroll"></div>
+    <div id="paging"></div>
+  </aside>
+  <section class="coding">
+    <header class="filebar">
+      <button class="file" id="sourceFiles" data-do="sourceFiles" title="源文件与项目导出"><i data-ic="coffee"></i>Main.java<i data-ic="down"></i></button><span id="filetype"></span>
+      <div class="grow"></div>
+      <button class="square tool" title="查找与替换  Ctrl + F" aria-label="查找与替换" data-do="search"><i data-ic="search"></i></button>
+      <button class="square tool" title="格式化代码  Alt + Shift + F" aria-label="格式化代码" data-do="format"><i data-ic="align"></i></button>
+      <button class="square tool" title="还原本节初始代码" aria-label="还原本节初始代码" data-do="reset"><i data-ic="reset"></i></button>
+      <button class="square tool" title="专注编辑  F11" aria-label="专注编辑" data-do="expand" id="expand"><i data-ic="expand"></i></button>
+      <button class="square tool" title="更多编辑和编译工具" aria-label="更多工具" data-do="tools" id="tools"><i data-ic="more"></i></button>
+    </header>
+    <div id="editor"></div>
+    <footer class="actions">
+      <button id="compile" data-do="compile" title="重新编译  F9"></button>
+      <div class="grow"></div>
+      <button id="stop" class="button danger" data-do="stop" hidden><i data-ic="stop"></i>停止</button>
+      <button id="run" class="button secondary" data-do="run" title="运行当前输入  Ctrl + Enter"><i data-ic="play"></i>运行</button>
+      <button id="submit" class="button primary" data-do="test" title="检测全部用例  Ctrl + Shift + Enter"><i data-ic="send"></i>提交检测</button>
+    </footer>
+  </section>
+  <section class="replay sheet">
+    <header class="bar"><div class="heading"><i data-ic="trace"></i>执行回放</div><span id="stepNo"></span></header>
+    <div id="trace" class="scroll"></div>
+    <div class="transport">
+      <input type="range" id="seek" min="0" max="1" value="0" aria-label="回放进度" disabled>
+      <div class="controls">
+        <button class="plain" data-do="back" id="back" title="上一步  Shift + F8"><i data-ic="back"></i>上一步</button>
+        <button class="button mainplay" data-do="play" id="play"><i data-ic="play"></i>播放</button>
+        <button class="plain" data-do="forward" id="forward" title="下一步  F8">下一步<i data-ic="forward"></i></button>
+        <button class="speed plain" data-do="speed" title="更改播放速度" id="speed">1×</button>
+      </div>
+    </div>
+  </section>
+  <section class="results sheet">
+    <header class="resultsbar">
+      <nav class="tabs" id="outputs">
+        <button data-tab="result"><i data-ic="terminal"></i><span id="resultLabel">运行结果</span></button>
+        <button data-tab="input"><i data-ic="input"></i>输入数据</button>
+        <button data-tab="diagnostic"><i data-ic="bug"></i>编译信息<span id="diagCount"></span></button>
+      </nav>
+      <div class="result-actions"><button class="file-store" id="compare" data-do="compare" hidden><i data-ic="expand"></i>展开对照</button><button class="file-store" id="disk" data-do="disk" hidden><i data-ic="save"></i>练习文件</button><span id="summary"></span></div>
+    </header>
+    <div class="scroll" id="bottom"></div>
+  </section>
+</main>
+<aside id="mentor" aria-label="AI 助教" hidden></aside>
+<div id="pop" hidden></div>
+<dialog id="modal"></dialog>
+<div role="status" id="toast" hidden></div>
+<script src="main.js"></script>
+</body></html>

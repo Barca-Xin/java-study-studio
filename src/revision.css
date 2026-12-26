@@ -1,0 +1,128 @@
+.pathcard{background:linear-gradient(105deg,#e6efff,#eef2ff);color:#223a74;border:1px solid #dce5fb;padding:20px clamp(16px,1.65vw,27px);border-radius:18px}
+.pathcard h3{font-size:17px}
+.pathcard p{color:#425780;margin:7px 0 10px;font-size:14px}
+.revision{width:min(815px,94vw)}
+.revision .modalbody{padding-top:0}
+.hub-nav{display:flex;align-items:center;background:white;gap:6px;position:sticky;top:0;z-index:1;padding:14px 0;border-bottom:1px solid var(--edge);margin:0 0 16px}
+.hub-nav button{font-weight:550;border-radius:10px;color:#596b86;padding:8px 15px;font-size:14px}
+.hub-nav button:hover,.lookup:hover,.revision-list button:hover{background:#f5f7fe}
+.hub-nav .sel{background:#eaf0ff;color:var(--royal)}
+.hub-intro h3{font-size:17px}
+.hub-intro p,.revision .modalbody p{font-size:14px;color:#50607c;line-height:1.8}
+.quiet{display:flex;flex-direction:column;align-items:center;gap:9px;color:var(--sub);margin:20px 0 0;border-radius:14px;background:#f7f9fc;padding:40px 0}
+.challenge-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}
+.challenge-link{display:flex;align-items:flex-start;flex-direction:column;gap:5px;padding:16px 18px;border-radius:14px;border:1px solid var(--edge);white-space:normal;text-align:left}
+.challenge-link:hover{border-color:#90abec;background:#f8faff}
+.challenge-link b{font-size:16px;font-weight:600;line-height:1.55}
+.challenge-link span,.revision-list>button,.lookup,.challenge-title,.work-gallery>section,.work-gallery>section>div:last-child{display:flex;align-items:center;gap:9px}
+.challenge-link span{width:100%;font-size:12px;color:#526483;margin-top:6px}.challenge-link .icon{height:14px;width:14px}
+.challenge-link .icon-arrow{margin-left:auto;color:var(--royal);width:16px;height:16px}
+.challenge-title{font-size:15px;font-weight:600;color:var(--royal)}
+.work-gallery,.revision-list{display:grid;gap:7px;margin-top:15px}
+.work-gallery>section{border-top:1px solid var(--edge);padding:14px 0;justify-content:space-between}
+.work-gallery h3{margin:4px 0}
+.work-gallery .button.pale{color:#274fc5;background:var(--soft)}
+.revision-list>button,.lookup{width:100%;justify-content:flex-start;gap:14px;text-align:left;white-space:normal;border-radius:10px;padding:12px 13px}
+.revision-list b,.lookup strong{font-weight:600;display:block}
+.revision-list .when,.lookup>.icon{margin-left:auto;white-space:nowrap}
+.kind{border-radius:7px;display:block;padding:5px 10px;color:#365ec9;background:#edf3ff;font-size:12px;white-space:nowrap}
+#findCourse{width:100%;margin:18px 0 9px;position:sticky;top:0;background:#f6f8fc;border-color:#d9e2f6;font:15px "Microsoft YaHei UI"}
+.lookup>b{color:var(--sea);font-size:14px;min-width:42px}
+.lookup small{display:block;color:#748199;margin-top:3px;font-size:13px}
+.retry-question{padding:20px 0 4px}
+.retry-question h3{font-size:18px;margin:17px 0 10px;line-height:1.7}
+.retry-question details{margin:0 0 16px}
+.retry-question details summary{font-size:13px;color:var(--sea);cursor:pointer;margin-bottom:6px}
+.retry-question .choice{min-height:46px}
+.retry-question .choice:disabled{opacity:.7}
+.retry-question .choice.correct,.retry-question .choice.incorrect{opacity:1}
+.entry span,.reader-nav .entry span{white-space:normal;text-align:left;overflow-wrap:anywhere}
+.reader-nav .entry i,.reader-nav .entry em{flex-shrink:0}
+.reader-nav .entry em{min-width:26px}
+.reader-nav details summary{font-size:14px}
+.note-list button{white-space:normal;text-align:left;gap:7px}
+.note-list button:hover{background:var(--soft)}
+.note-list{scroll-padding:10px}
+.tutor-window{grid-template-columns:minmax(0,1fr)}
+.choices .choice{overflow-wrap:anywhere}
+.guide-code pre,.livecode pre,.stepnav button span,.guide-head h1{overflow-wrap:anywhere;min-width:0}
+.replay .vars .var b{overflow-wrap:anywhere;white-space:normal}
+.var{min-width:0}
+.var.big b{display:block;overflow-wrap:anywhere}
+.var.big b del{font:12px var(--mono)}
+#lesson .block p{white-space:pre-line}
+.progress-list button{white-space:normal;text-align:left}
+.progress-list small{white-space:nowrap}
+.progress-list span{flex:1}
+.courseitem span{white-space:normal;text-align:left}
+.courseitem b{min-width:32px}
+.guide-top .textbtn{flex:none}
+.hero .covertext p{max-width:45vw}
+.home-nav{gap:clamp(15px,2vw,34px)}
+#pop{max-height:min(490px,68vh);overflow:auto}
+#sourceFiles .icon-down{stroke-width:2.1}
+#resultLabel{white-space:nowrap}
+@media(max-width:1090px){
+ .top{gap:5px;padding:0 18px}.home-nav{margin-left:14px}.nav-link{font-size:14px}
+ .guide-top{gap:10px}
+ .home-shell .unitmain span b{font-size:16px}
+}
+@media(max-width:940px){
+ .home-nav{gap:10px;margin-left:7px}.top{padding:0 12px}
+ .home-nav .nav-link{font-size:13px}
+ .challenge-title{font-size:13px}
+ .home-shell .hero .covertext p{max-width:43vw}
+}
+
+.open-materials,.project-links,.cross-check{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.open-materials{margin:14px 0}
+.open-materials .plain{font-size:13px;background:#f4f6fb}
+.project-links{margin:4px 0 16px;background:#eff3ff;border-radius:10px;padding:10px 12px;gap:8px 16px}
+.project-links button{font-size:13px}
+.project-links .icon{width:14px;height:14px}
+.cross-check{border:1px solid #dce5f6;background:linear-gradient(105deg,#f3f7ff,#fff);border-radius:14px;padding:16px 19px;justify-content:space-between;margin:16px 0}
+.cross-check p{font-size:14px;color:#566c8e;line-height:1.75}
+.cross-check h3{font-size:16px}
+.cross-check .button{font-size:14px;background:#e7edff;color:#2d4fcb}
+#lesson .passbox button{white-space:normal;text-align:left}
+#bottom .casebar{align-items:center;gap:6px}
+#bottom .case{padding-inline:10px}
+#bottom .feedback p{white-space:normal}
+@media(max-width:1380px){#bottom .case{font-size:12px;padding-inline:8px}#bottom .casebar span{display:none}}
+@media(max-width:1100px){#bottom .casebar{gap:4px}#bottom .case{padding-inline:5px;gap:4px}.path-steps{gap:10px}.path-steps>span{width:20px}.progress-list small{font-size:11px}}
+@media(max-height:740px){.guided .visual .livecode{gap:15px}.paper .guide-prompt{font-size:16px}}
+
+.compare-dialog{width:min(900px,93vw)}
+.compare-main h4{margin:14px 0 6px;font-size:13px}
+.compare-main>pre,.diff-scroll td{font:15px/1.6 var(--mono);font-variant-ligatures:none;white-space:pre-wrap;overflow-wrap:anywhere}
+.compare-main>pre{background:#f1f5fa;padding:13px 17px;max-height:190px;overflow:auto;border-radius:10px}
+.diff-scroll{max-height:35vh;overflow:auto;border-radius:12px;border:1px solid var(--edge);scrollbar-width:thin}
+.diff-scroll table{width:100%;border-collapse:collapse;table-layout:fixed}
+.diff-scroll th,.diff-scroll td{padding:8px 13px;text-align:left;vertical-align:top}
+.diff-scroll th{background:#f4f6fb;color:#607491;font-size:14px;font-weight:550}
+.diff-scroll thead{position:sticky;top:0}.diff-scroll td span{color:#8793a5;font-size:13px}
+.diff-scroll tr+tr td{border-top:1px solid #edf1f6}.diff-scroll tr>*+*{border-left:1px solid var(--edge)}
+.diff-scroll tr th:first-child{width:54px;text-align:center}
+.diff-scroll .difference td{background:#effbf8;color:#0c705f}
+.diff-scroll .difference td:last-child{background:#fff0ec;color:#ac3d30}
+.compare-dialog .casebar{row-gap:8px}
+.compare-main .micro-feedback{margin-top:18px}
+.compare-main .link[data-line]{display:none}
+@media(max-width:1180px){
+ .result-actions{gap:10px}
+ .file-store .icon{display:none}
+}
+@media(max-width:980px){
+ .resultsbar .tabs{gap:8px}.result-actions{gap:6px}
+ .result-actions .file-store{letter-spacing:-.25px}
+ #summary .icon{display:none}
+ .resultsbar{padding:0 7px}
+}
+
+.peek-body{padding-top:18px}
+.peek-body h2{margin:0 0 14px;font-size:22px}
+.peek-body p{margin:8px 0}
+.peek-body .guide-code,.peek-body .compare,.peek-body .learn-table{margin:14px 0}
+.peek-body code{font:14px var(--mono);background:#eff4fe;color:#2d4b9f;border-radius:4px;padding:2px 5px}
+.peek-body .guide-code pre{font-size:14px}
+.peek{margin:7px 0 0!important;white-space:normal;text-align:left}

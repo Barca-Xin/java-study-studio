@@ -1,0 +1,41 @@
+const assert = require('node:assert/strict')
+const { testWindow } = require('./window.cjs')
+const { helper } = require('./ai-tools.cjs')
+
+testWindow(async (page, app) => {
+  const { go, act, put, txt, wait } = helper(page, app)
+  await wait('#environment', 'JDK ', 30000)
+  await go('#home [data-course="0"]')
+  await go('[data-stage="2"]')
+  await page.waitForSelector('.cm-content')
+  const compact = 'public class Main{public static void main(String[]args){System.out.println("春天 115");}}'
+  await put(compact)
+  await act('format')
+  await wait('#toast', '代码格式已整理')
+  assert.ok(await page.locator('.cm-content .cm-line').count() >= 5)
+  await page.keyboard.press('F9')
+  await wait('#compile', '编译通过')
+  await go('#run')
+  await wait('#bottom', '运行结束', 30000)
+  assert.ok((await txt('#bottom')).includes('春天 115'))
+
+  const broken = compact.replace(';', '')
+  await put(broken)
+  await act('format')
+  await wait('#toast', '原代码已保留')
+  assert.equal((await txt('.cm-content')).trim(), broken)
+  await wait('#compile', '编译未通过')
+  await go('#submit')
+  await wait('#summary', '编译错误', 30000)
+  assert.ok(await page.locator('.cm-lintRange-error,.cm-diagnostic-error,.cm-lint-marker-error').count() > 0)
+
+  const multi = 'public class Main { public static void main(String[] args) { System.out.println(Price.value()); } }\n' +
+    '// file: Price.java\nclass Price { static int value() { return 1123; } }'
+  await put(multi)
+  await act('format')
+  await wait('#toast', '多文件项目')
+  await go('#run')
+  await wait('#bottom', '运行结束', 30000)
+  assert.ok((await txt('#bottom')).includes('1123'))
+  console.log('PASS Java formatter, F9, UTF-8, syntax diagnostics, preserving invalid input and multi-file execution')
+}).catch(e => { console.error(e); process.exitCode = 1 })

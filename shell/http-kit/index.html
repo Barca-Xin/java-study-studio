@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本机预约实验 · Java 研习室</title>
+<link rel="stylesheet" href="/lab.css">
+</head>
+<body>
+<header><div class="wrap mast"><b><i>{·}</i> Java 研习室</b><span>工程实验　/　16.6</span><small id="conn">连接中</small></div></header>
+<main class="wrap">
+<section class="title"><div><label>HTTP　·　JSON　·　JDBC</label><h1>时段预约实验</h1>
+<p>给自己的 Java 程序发一条真实请求，看数据库里的两个时段怎样变化。</p></div>
+<div class="slots"><button id="s1" data-slot="1"><em>时段 01</em><strong>正在查询</strong></button><button id="s2" data-slot="2"><em>时段 02</em><strong>正在查询</strong></button></div>
+</section>
+<section class="guided"><div><label id="stage">第 1 步</label><strong id="goal">先查询，确认时段是空的</strong><p id="task"></p></div>
+<div class="steps"><button id="back">上一步</button><button id="next">下一步 →</button></div></section>
+<div class="columns">
+<section class="panel"><h2><span>01</span> 请求 <small>从浏览器到 SlotApi</small></h2>
+<label>方法与路径</label>
+<div class="request"><select id="verb" aria-label="方法"><option>GET</option><option>POST</option><option>DELETE</option><option>PUT</option></select><select id="path" aria-label="路径"><option>/slots/1</option><option>/slots/2</option><option>/slots/9</option></select></div>
+<div class="field"><label for="media">Content-Type</label><select id="media"><option>application/json</option><option>text/plain</option></select></div>
+<div class="bodyhead"><label for="payload">请求正文</label><button id="fill">填入一个示例</button></div>
+<textarea id="payload" maxlength="8200" spellcheck="false" rows="5">{"student":"LIN"}</textarea>
+<p id="hint"></p>
+<div class="foot"><button id="repeat">恢复本步</button><button id="send">发送请求　→</button></div>
+</section>
+<section class="panel"><h2><span>02</span> 响应 <small>来自本机 Java 服务</small></h2>
+<div class="board"><div class="line"><b id="status">等待发送</b><small id="length">—</small></div><div id="meta">收到响应后在这里核对正文。</div>
+<pre id="response"></pre></div>
+<div class="explanation" aria-live="polite"><b id="result">该观察什么？</b><p id="why">先预测响应状态码，再发送。查询不会占用时段，创建成功才会改变它。页面刷新后，本次服务的数据仍然保留。</p></div>
+</section>
+</div>
+<section class="panel log"><h2><span>03</span> 请求记录 <small>点击一条记录可恢复输入</small><button id="clear">清空记录</button></h2>
+<div id="history"><p>还没有手动发送的请求。</p></div></section>
+<footer>单机练习，使用虚构代号。每次提交后，页面用 GET 重新核对两个时段。请在启动它的窗口按 Enter 停止服务。</footer>
+</main><script src="/lab.js"></script></body></html>
